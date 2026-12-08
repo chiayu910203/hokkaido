@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♨️ 1/1 - 1/6 北海道雪國跨年之旅 ❄️</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #dff0ff 0%, #eef7ff 38%, #f8fbff 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        /* 隱藏横向捲動條 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 雪國玻璃擬態卡片 */
+        .snow-glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px -6px rgba(14, 116, 144, 0.08);
+        }
+        /* 卡片進場動畫 */
+        @keyframes snowFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: snowFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* 背景飄雪畫布（確保不阻擋任何點擊事件） */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none !important;
+            z-index: 40;
+        }
+        /* 可愛雪國插圖背景（僅在行李與伴手禮頁面顯示） */
+        .cute-travel-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2393c5fd' stroke-width='1.5' stroke-opacity='0.35'%3E%3Cpath d='M25 35 L45 25 L40 42 L52 46 L35 50 L30 62 L27 48 L15 44 Z'/%3E%3Crect x='105' y='28' width='24' height='30' rx='5'/%3E%3Cpath d='M112 28 V22 H122 V28'/%3E%3Ccircle cx='111' cy='60' r='2'/%3E%3Ccircle cx='123' cy='60' r='2'/%3E%3Ccircle cx='40' cy='115' r='12'/%3E%3Ccircle cx='40' cy='97' r='8'/%3E%3Cpath d='M33 91 L40 82 L47 91 Z'/%3E%3Crect x='108' y='102' width='22' height='28' rx='3'/%3E%3Ccircle cx='119' cy='116' r='5'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        /* 行內直接編輯輸入框樣式 */
+        .inline-edit-input {
+            background: #fffbeb;
+            border: 1.5px dashed #f59e0b;
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            width: 100%;
+            transition: all 0.15s ease;
+        }
+        .inline-edit-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-style: solid;
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.top-0{top:0px}.-left-\[23px\]{left:-23px}.top-5{top:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-56{height:14rem}.h-8{height:2rem}.h-full{height:100%}.h-3\.5{height:0.875rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-3{height:0.75rem}.h-5{height:1.25rem}.w-8{width:2rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.w-3\.5{width:0.875rem}.w-6{width:1.5rem}.w-20{width:5rem}.w-7{width:1.75rem}.w-5{width:1.25rem}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-0\.5{gap:0.125rem}.gap-3{gap:0.75rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-l-2{border-left-width:2px}.border-dashed{border-style:dashed}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-100\/80{border-color:rgb(224 242 254 / 0.8)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/70{border-color:rgb(186 230 253 / 0.7)}.border-sky-300\/80{border-color:rgb(125 211 252 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6 / var(--tw-border-opacity, 1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-700\/80{background-color:rgb(180 83 9 / 0.8)}.bg-sky-100\/70{background-color:rgb(224 242 254 / 0.7)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-sky-950\/90{background-color:rgb(8 47 73 / 0.9)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-100\/80{background-color:rgb(224 242 254 / 0.8)}.bg-sky-50\/90{background-color:rgb(240 249 255 / 0.9)}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-amber-50\/95{background-color:rgb(255 251 235 / 0.95)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-sky-50\/95{background-color:rgb(240 249 255 / 0.95)}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sky-950\/80{--tw-gradient-from:rgb(8 47 73 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(8 47 73 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 249 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sky-900\/40{--tw-gradient-to:rgb(12 74 110 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(12 74 110 / 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-sky-800\/15{--tw-gradient-to:rgb(7 89 133 / 0.15) var(--tw-gradient-to-position)}.to-cyan-50\/70{--tw-gradient-to:rgb(236 254 255 / 0.7) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.object-center{object-position:center}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3{padding:0.75rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-0\.5{padding-bottom:0.125rem}.pb-2{padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-5{padding-top:1.25rem}.pl-4{padding-left:1rem}.pt-3{padding-top:0.75rem}.pb-2\.5{padding-bottom:0.625rem}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-sky-50{--tw-text-opacity:1;color:rgb(240 249 255 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-sky-950{--tw-text-opacity:1;color:rgb(8 47 73 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-85{opacity:0.85}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-sky-200 *::selection{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.selection\:text-sky-900 *::selection{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.selection\:bg-sky-200::selection{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.selection\:text-sky-900::selection{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/60:hover{background-color:rgb(255 255 255 / 0.6)}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-red-200:hover{--tw-bg-opacity:1;background-color:rgb(254 202 202 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-200:hover{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50\/50:hover{background-color:rgb(240 249 255 / 0.5)}.hover\:bg-teal-700:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:h-64{height:16rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}</style></head>
+<body class="text-slate-800 pb-24 selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- 背景飄雪特效 -->
+    <canvas id="snow-canvas" width="1062" height="578"></canvas>
+
+    <!-- 編輯模式狀態提示條 -->
+    <div id="edit-banner" class="sticky top-0 z-30 bg-amber-500 text-white shadow-md hidden">
+        <div class="max-w-2xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>編輯模式中（修改自動儲存）</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button id="btn-export-html" type="button" class="bg-sky-600 hover:bg-sky-700 text-white px-2.5 py-1 rounded-lg shadow-xs transition-colors cursor-pointer flex items-center gap-1">
+                    <i class="fa-solid fa-download"></i>
+                    <span>匯出最新 HTML</span>
+                </button>
+                <button id="btn-reset-default" type="button" class="bg-amber-700/80 hover:bg-amber-800 text-white px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                    還原預設
+                </button>
+                <button id="btn-finish-edit" type="button" class="bg-white text-amber-700 hover:bg-amber-50 px-3 py-1 rounded-lg shadow-xs transition-colors cursor-pointer">
+                    完成
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部封面橫幅（北海道雪景大圖＋大標題） -->
+    <header class="relative w-full h-56 sm:h-64 overflow-hidden shadow-md">
+        <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="北海道冬季雪山湖景" onerror="this.src='https://placehold.co/1200x500/0284c7/ffffff?text=Hokkaido+Winter+Trip'" class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- 冰川藍漸層遮罩確保文字清晰 -->
+        <div class="absolute inset-0 bg-gradient-to-t from-sky-950/80 via-sky-900/40 to-sky-800/15"></div>
+        
+        <!-- 封面中央標題區 -->
+        <div class="relative z-10 max-w-2xl mx-auto h-full px-5 flex flex-col justify-end pb-6 text-white">
+            <div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md border border-white/30 text-sky-50 text-xs font-bold px-3 py-1 rounded-full w-fit mb-2.5 shadow-xs">
+                <i class="fa-regular fa-snowflake animate-spin" style="animation-duration: 8s;"></i>
+                <span>HOKKAIDO WINTER</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-md flex items-center gap-2">
+                <span>❄️ 北海道雪國跨年之旅</span>
+            </h1>
+            <p class="text-sky-100 text-xs sm:text-sm font-medium mt-1.5 tracking-wide drop-shadow-xs">
+                1/1 (五) – 1/6 (三) ｜ 洞爺湖 · 札幌 · 小樽 · 富良野
+            </p>
+        </div>
+    </header>
+
+    <!-- 頂部固定導覽列（上層：三大主分頁＋編輯按鈕 / 下層：1/1~1/6 日期列） -->
+    <nav id="main-nav" class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-xs transition-all" style="top: 0px;">
+        <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2">
+            <!-- 上層：三大主分頁列 + 右側編輯按鈕 -->
+            <div class="flex items-center gap-1.5">
+                <div class="grid grid-cols-3 gap-1.5 flex-1 bg-sky-100/70 p-1 rounded-2xl">
+                    <button id="tab-main-itinerary" type="button" onclick="switchMainSection('itinerary')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer bg-sky-600 text-white shadow-xs">
+                        <span>🗓️</span><span>每日行程</span>
+                    </button>
+                    <button id="tab-main-packing" type="button" onclick="switchMainSection('packing')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-sky-900 hover:bg-white/60">
+                        <span>🧳</span><span>行李清單</span>
+                    </button>
+                    <button id="tab-main-souvenirs" type="button" onclick="switchMainSection('souvenirs')" class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-sky-900 hover:bg-white/60">
+                        <span>🎁</span><span>必買伴手禮</span>
+                    </button>
+                </div>
+
+                <!-- 顯眼的即時編輯按鈕 -->
+                <button id="toggle-edit-btn" type="button" class="flex-shrink-0 py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer"><i class="fa-solid fa-pen-to-square text-amber-600"></i><span>編輯</span></button>
+            </div>
+
+            <!-- 下層：日期切換列（僅在「每日行程」分頁顯示） -->
+            <div id="day-tabs-wrapper" class="mt-2.5 pt-2 border-t border-sky-100/80">
+                <div id="day-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="selectDay(0)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-900 text-white shadow-xs scale-[1.02]">
+                        <span>♨️</span>
+                        <span>1/1 (五)</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(1)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70">
+                        <span>❄️</span>
+                        <span>1/2 (六)</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(2)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70">
+                        <span>🦀</span>
+                        <span>1/3 (日)</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(3)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70">
+                        <span>☃️</span>
+                        <span>1/4 (一)</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(4)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70">
+                        <span>⛩️</span>
+                        <span>1/5 (二)</span>
+                    </button>
+                
+                    <button type="button" onclick="selectDay(5)" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70">
+                        <span>✈️</span>
+                        <span>1/6 (三)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容呈現區 -->
+    <main id="main-content" class="max-w-2xl mx-auto px-4 pt-5"><div class="space-y-4 animate-fade-in">
+                <div class="snow-glass rounded-3xl p-5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-100/80 px-2.5 py-1 rounded-full mb-2">
+                                <span>♨️ 1/1 (五)</span>
+                                <span>·</span>
+                                <span>高雄 → 新千歲 → 洞爺湖</span>
+                            </div>
+                            <h2 class="text-xl font-black text-sky-950">洞爺湖溫泉初體驗</h2>
+                        </div>
+                    </div>
+
+                    <!-- 當晚住宿資訊 -->
+                    <div class="mt-3 pt-3 border-t border-sky-100 flex items-center gap-2 text-xs text-slate-600">
+                        <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-hotel"></i>
+                        </span>
+                        <span class="font-bold text-slate-700 flex-shrink-0">住宿：</span>
+                        <span class="font-medium text-slate-700">洞爺湖微飯店 WE Hotel Toya</span>
+                    </div>
+
+                    <!-- 貼心小提醒 -->
+                    <div class="mt-3 bg-sky-50/90 border border-sky-200/70 rounded-2xl p-3 text-xs text-sky-900 leading-relaxed flex items-start gap-2">
+                        <i class="fa-solid fa-circle-info text-sky-600 mt-0.5 flex-shrink-0"></i>
+                        <div class="flex-1">
+                            <span>提醒：1/1 為日本元旦連假，洞爺站周邊超商較遠且可能店休，建議下午在新千歲機場先買好零食飲料；16:17 特急北斗號為全車指定席，請先在機場劃位。</span>
+                        </div>
+                    </div>
+                </div>
+            <div class="relative pl-4 border-l-2 border-sky-300/80 space-y-3.5 ml-2">
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">06:00</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">
+                                    <i class="fa-solid fa-plane"></i>
+                                    <span>航班</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">高雄小港機場集合 ✈️</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">辦理登機報到、託運行李（確認限重 20kg 與行動電源隨身）</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">08:15</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">
+                                    <i class="fa-solid fa-plane"></i>
+                                    <span>航班</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">搭機前往北海道新千歲機場</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">預計 13:10 抵達，填寫好 Visit Japan Web 加速通關</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">13:10</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-700">
+                                    <i class="fa-solid fa-utensils"></i>
+                                    <span>美食</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">抵達新千歲機場・午餐＆逛街</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">先在 JR 外籍旅客服務處買好「新千歲 → 洞爺」車票並劃位，順便在機場買好晚上零食飲料</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">15:40</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">
+                                    <i class="fa-solid fa-train"></i>
+                                    <span>JR / 地鐵</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">第一段：JR 快速 Airport 號 → 南千歲站</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">提前一班抵達南千歲站，預留充裕時間搭電梯換月台</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+                            <div class="mt-3 bg-gradient-to-r from-sky-50 to-cyan-50/70 border border-sky-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-sky-800 mb-2">
+                                    <span class="bg-sky-600 text-white px-2 py-0.5 rounded-md">JR 快速 Airport</span>
+                                    <span>車程 3 分鐘</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <div class="flex-1">
+                                        <div class="text-base font-black text-slate-900">15:40</div>
+                                        <div class="text-slate-600 font-medium truncate">新千歲機場</div>
+                                    </div>
+                                    <div class="flex flex-col items-center px-2 text-sky-500">
+                                        <i class="fa-solid fa-arrow-right-long text-base"></i>
+                                    </div>
+                                    <div class="flex-1 text-right">
+                                        <div class="text-base font-black text-slate-900">15:43</div>
+                                        <div class="text-slate-600 font-medium truncate">南千歲站</div>
+                                    </div>
+                                </div>
+                                
+                                    <div class="mt-2 pt-2 border-t border-sky-200/70 text-[11px] text-sky-900 flex items-start gap-1.5">
+                                        <i class="fa-solid fa-ticket text-sky-600 mt-0.5"></i>
+                                        <span>班次密集，提前到南千歲站等車最保險</span>
+                                    </div>
+                                
+                            </div>
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">16:17</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">
+                                    <i class="fa-solid fa-train"></i>
+                                    <span>JR / 地鐵</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">第二段：JR 特急北斗號 → 洞爺站</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">搭乘 Limited Express Hokuto 前往洞爺站</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+                            <div class="mt-3 bg-gradient-to-r from-sky-50 to-cyan-50/70 border border-sky-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-sky-800 mb-2">
+                                    <span class="bg-sky-600 text-white px-2 py-0.5 rounded-md">JR 特急北斗號</span>
+                                    <span>車程 1 小時 20 分</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <div class="flex-1">
+                                        <div class="text-base font-black text-slate-900">16:17</div>
+                                        <div class="text-slate-600 font-medium truncate">南千歲站</div>
+                                    </div>
+                                    <div class="flex flex-col items-center px-2 text-sky-500">
+                                        <i class="fa-solid fa-arrow-right-long text-base"></i>
+                                    </div>
+                                    <div class="flex-1 text-right">
+                                        <div class="text-base font-black text-slate-900">17:37</div>
+                                        <div class="text-slate-600 font-medium truncate">洞爺站</div>
+                                    </div>
+                                </div>
+                                
+                                    <div class="mt-2 pt-2 border-t border-sky-200/70 text-[11px] text-sky-900 flex items-start gap-1.5">
+                                        <i class="fa-solid fa-ticket text-sky-600 mt-0.5"></i>
+                                        <span>全車指定席，請依車票指定車廂與座位入座</span>
+                                    </div>
+                                
+                            </div>
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">17:37</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>購物</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">JR 洞爺站周邊超商採買</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">車站內有暖氣候車室，可視雪地狀況步行至附近超商補給</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">18:50</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-700">
+                                    <i class="fa-solid fa-bus"></i>
+                                    <span>巴士 / 接駁</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">飯店接駁車：洞爺站 → 飯店</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">搭乘 WE Hotel Toya 預約制免費接駁巴士</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+                            <div class="mt-3 bg-gradient-to-r from-sky-50 to-cyan-50/70 border border-sky-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-sky-800 mb-2">
+                                    <span class="bg-sky-600 text-white px-2 py-0.5 rounded-md">飯店預約接駁</span>
+                                    <span>車程 約 25-30 分</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <div class="flex-1">
+                                        <div class="text-base font-black text-slate-900">18:50</div>
+                                        <div class="text-slate-600 font-medium truncate">JR 洞爺站前</div>
+                                    </div>
+                                    <div class="flex flex-col items-center px-2 text-sky-500">
+                                        <i class="fa-solid fa-arrow-right-long text-base"></i>
+                                    </div>
+                                    <div class="flex-1 text-right">
+                                        <div class="text-base font-black text-slate-900">19:20</div>
+                                        <div class="text-slate-600 font-medium truncate">WE Hotel Toya</div>
+                                    </div>
+                                </div>
+                                
+                                    <div class="mt-2 pt-2 border-t border-sky-200/70 text-[11px] text-sky-900 flex items-start gap-1.5">
+                                        <i class="fa-solid fa-ticket text-sky-600 mt-0.5"></i>
+                                        <span>需事前向飯店預約登記搭乘人數</span>
+                                    </div>
+                                
+                            </div>
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-black text-sky-800 tracking-tight">19:30</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <span>住宿</span>
+                                </span>
+                            </div>
+
+                            
+                        </div>
+
+                        <!-- 行程標題 -->
+                        <h3 class="text-base font-bold text-slate-900 leading-snug">Check-in 洞爺湖微飯店 WE Hotel Toya</h3>
+
+                        <!-- 行程說明 -->
+                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">隈研吾設計木質美學飯店，享受湖景溫泉放鬆身心</p>
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        
+                    </div>
+                </div></div></main>
+
+    <!-- 新增 / 編輯行程項目彈窗 -->
+    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-sky-100 animate-fade-in">
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                <h3 id="modal-title" class="text-base font-black text-sky-950 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-plus text-sky-600"></i>
+                    <span>新增行程項目</span>
+                </h3>
+                <button type="button" onclick="closeEventModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">時間</label>
+                        <input id="modal-time" type="text" placeholder="14:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-slate-600 mb-1">類型圖示</label>
+                        <select id="modal-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none bg-white">
+                            <option value="spot">📍 景點觀光</option>
+                            <option value="food">🍜 美食餐廳</option>
+                            <option value="shop">🛍️ 購物逛街</option>
+                            <option value="train">🚆 JR / 地鐵</option>
+                            <option value="bus">🚌 巴士 / 接駁車</option>
+                            <option value="hotel">🏨 飯店 / 住宿</option>
+                            <option value="flight">✈️ 航班 / 機場</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">行程標題</label>
+                    <input id="modal-event-title" type="text" placeholder="例如：小樽運河漫步" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">說明 / 備註（選填）</label>
+                    <textarea id="modal-desc" rows="2" placeholder="輸入注意事項或想吃的餐點..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Google Maps 網址（選填）</label>
+                    <input id="modal-map" type="url" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sky-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeEventModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                    取消
+                </button>
+                <button type="button" onclick="saveEventModal()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+                    儲存項目
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部訊息提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-sky-950/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg pointer-events-none transition-opacity duration-300 opacity-100">已開啟編輯模式，可直接點擊文字修改！</div>
+
+    <script>
+        // ==========================================
+        // 1. 預設資料定義（完整行程、行李、伴手禮）
+        // ==========================================
+        const defaultItineraryData = [
+          {
+                    "id": "day1",
+                    "date": "1/1",
+                    "weekday": "五",
+                    "emoji": "♨️",
+                    "title": "洞爺湖溫泉初體驗",
+                    "location": "高雄 → 新千歲 → 洞爺湖",
+                    "hotel": "洞爺湖微飯店 WE Hotel Toya",
+                    "tips": "提醒：1/1 為日本元旦連假，洞爺站周邊超商較遠且可能店休，建議下午在新千歲機場先買好零食飲料；16:17 特急北斗號為全車指定席，請先在機場劃位。",
+                    "events": [
+                              {
+                                        "time": "06:00",
+                                        "type": "flight",
+                                        "title": "高雄小港機場集合 ✈️",
+                                        "desc": "辦理登機報到、託運行李（確認限重 20kg 與行動電源隨身）"
+                              },
+                              {
+                                        "time": "08:15",
+                                        "type": "flight",
+                                        "title": "搭機前往北海道新千歲機場",
+                                        "desc": "預計 13:10 抵達，填寫好 Visit Japan Web 加速通關"
+                              },
+                              {
+                                        "time": "13:10",
+                                        "type": "food",
+                                        "title": "抵達新千歲機場・午餐＆逛街",
+                                        "desc": "先在 JR 外籍旅客服務處買好「新千歲 → 洞爺」車票並劃位，順便在機場買好晚上零食飲料"
+                              },
+                              {
+                                        "time": "15:40",
+                                        "type": "train",
+                                        "title": "第一段：JR 快速 Airport 號 → 南千歲站",
+                                        "desc": "提前一班抵達南千歲站，預留充裕時間搭電梯換月台",
+                                        "schedule": {
+                                                  "badge": "JR 快速 Airport",
+                                                  "from": "新千歲機場",
+                                                  "dep": "15:40",
+                                                  "to": "南千歲站",
+                                                  "arr": "15:43",
+                                                  "duration": "3 分鐘",
+                                                  "note": "班次密集，提前到南千歲站等車最保險"
+                                        }
+                              },
+                              {
+                                        "time": "16:17",
+                                        "type": "train",
+                                        "title": "第二段：JR 特急北斗號 → 洞爺站",
+                                        "desc": "搭乘 Limited Express Hokuto 前往洞爺站",
+                                        "schedule": {
+                                                  "badge": "JR 特急北斗號",
+                                                  "from": "南千歲站",
+                                                  "dep": "16:17",
+                                                  "to": "洞爺站",
+                                                  "arr": "17:37",
+                                                  "duration": "1 小時 20 分",
+                                                  "note": "全車指定席，請依車票指定車廂與座位入座"
+                                        }
+                              },
+                              {
+                                        "time": "17:37",
+                                        "type": "shop",
+                                        "title": "JR 洞爺站周邊超商採買",
+                                        "desc": "車站內有暖氣候車室，可視雪地狀況步行至附近超商補給"
+                              },
+                              {
+                                        "time": "18:50",
+                                        "type": "bus",
+                                        "title": "飯店接駁車：洞爺站 → 飯店",
+                                        "desc": "搭乘 WE Hotel Toya 預約制免費接駁巴士",
+                                        "schedule": {
+                                                  "badge": "飯店預約接駁",
+                                                  "from": "JR 洞爺站前",
+                                                  "dep": "18:50",
+                                                  "to": "WE Hotel Toya",
+                                                  "arr": "19:20",
+                                                  "duration": "約 25-30 分",
+                                                  "note": "需事前向飯店預約登記搭乘人數"
+                                        }
+                              },
+                              {
+                                        "time": "19:30",
+                                        "type": "hotel",
+                                        "title": "Check-in 洞爺湖微飯店 WE Hotel Toya",
+                                        "desc": "隈研吾設計木質美學飯店，享受湖景溫泉放鬆身心"
+                              }
+                    ]
+          },
+          {
+                    "id": "day2",
+                    "date": "1/2",
+                    "weekday": "六",
+                    "emoji": "❄️",
+                    "title": "洞爺湖 → 札幌",
+                    "location": "洞爺湖・有珠山 / 札幌市區",
+                    "hotel": "札幌 Airbnb MJ STAYS Hotel",
+                    "tips": "可依當天早晨天氣與有珠山纜車運行狀況，自由切換「方案 A（有珠山纜車）」或「方案 B（早回札幌逛街）」！\n\n\n搭乘道南巴士「昭和新山線」只收現金（單程 400 日圓），上車抽整理券，請備妥千圓鈔或零錢。有珠山纜車出發前建議先確認當日風速是否正常運行。",
+                    "hasPlans": true,
+                    "plans": {
+                              "A": {
+                                        "name": "方案 A：有珠山纜車雪景",
+                                        "desc": "10:00 退房寄放行李於溫泉總站，搭纜車俯瞰洞爺湖與昭和新山雪景",
+                                        "events": [
+                                                  {
+                                                            "time": "10:00",
+                                                            "type": "spot",
+                                                            "title": "退房・洞爺湖畔雪景漫步",
+                                                            "desc": "10:00 退房後行李先寄大廳，在飯店湖畔步道拍照喝咖啡"
+                                                  },
+                                                  {
+                                                            "time": "11:00",
+                                                            "type": "bus",
+                                                            "title": "飯店接駁車 → 洞爺湖溫泉街",
+                                                            "desc": "下車後先在「洞爺湖溫泉巴士總站」置物櫃或人工窗口寄放大型行李，並於溫泉街吃午餐",
+                                                            "schedule": {
+                                                                      "badge": "飯店預約接駁",
+                                                                      "from": "WE Hotel Toya",
+                                                                      "dep": "11:00",
+                                                                      "to": "洞爺湖溫泉總站",
+                                                                      "arr": "11:20",
+                                                                      "duration": "約 20 分鐘",
+                                                                      "note": "預約時請註明要在「洞爺湖溫泉巴士總站」下車"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "12:50",
+                                                            "type": "bus",
+                                                            "title": "道南巴士前往「有珠山纜車」",
+                                                            "desc": "搭乘昭和新山線於終點「昭和新山站」下車，搭纜車上山賞雪景",
+                                                            "schedule": {
+                                                                      "badge": "道南巴士 昭和新山線",
+                                                                      "from": "洞爺湖溫泉總站",
+                                                                      "dep": "12:50",
+                                                                      "to": "昭和新山（纜車站）",
+                                                                      "arr": "13:05",
+                                                                      "duration": "15 分鐘",
+                                                                      "note": "單程 400 日圓【只收現金】，上車抽整理券"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "15:05",
+                                                            "type": "bus",
+                                                            "title": "有珠山纜車 → 回溫泉街領行李",
+                                                            "desc": "搭巴士下山回到洞爺湖溫泉巴士總站，領取寄放的大型行李",
+                                                            "schedule": {
+                                                                      "badge": "道南巴士 昭和新山線",
+                                                                      "from": "昭和新山（纜車站）",
+                                                                      "dep": "15:05",
+                                                                      "to": "洞爺湖溫泉總站",
+                                                                      "arr": "15:20",
+                                                                      "duration": "15 分鐘",
+                                                                      "note": "備選末班車為 15:45 發車（16:23 直達 JR 洞爺站）"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "16:01",
+                                                            "type": "bus",
+                                                            "title": "溫泉街巴士總站 → JR 洞爺站",
+                                                            "desc": "拉行李搭巴士前往 JR 洞爺站準備回札幌",
+                                                            "schedule": {
+                                                                      "badge": "道南巴士 洞爺站線",
+                                                                      "from": "洞爺湖溫泉總站",
+                                                                      "dep": "16:01",
+                                                                      "to": "JR 洞爺站",
+                                                                      "arr": "16:23",
+                                                                      "duration": "22 分鐘",
+                                                                      "note": "單程 400 日圓（只收現金），提早 30 分鐘抵達車站"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "16:53",
+                                                            "type": "train",
+                                                            "title": "JR 特急北斗號：洞爺站 → 札幌站",
+                                                            "desc": "返回札幌市區",
+                                                            "schedule": {
+                                                                      "badge": "JR 特急北斗號",
+                                                                      "from": "JR 洞爺站",
+                                                                      "dep": "16:53",
+                                                                      "to": "JR 札幌站",
+                                                                      "arr": "18:45",
+                                                                      "duration": "1 小時 52 分",
+                                                                      "note": "全車指定席，車上可休息補眠"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "19:30",
+                                                            "type": "hotel",
+                                                            "title": "Check-in 札幌 Airbnb MJ STAYS Hotel",
+                                                            "desc": "放置行李稍作休息後出發吃晚餐"
+                                                  },
+                                                  {
+                                                            "time": "20:30",
+                                                            "type": "food",
+                                                            "title": "成吉思汗烤肉",
+                                                            "desc": "北海道必吃招牌炭火烤羊肉（建議避開最尖峰排隊潮）",
+                                                            "mapUrl": "https://maps.app.goo.gl/xmUdt2bdaJGEyHVW6"
+                                                  },
+                                                  {
+                                                            "time": "22:00",
+                                                            "type": "shop",
+                                                            "title": "狸小路唐吉軻德採買",
+                                                            "desc": "24 小時營業，吃完烤肉慢慢逛免稅商品與零食"
+                                                  }
+                                        ]
+                              },
+                              "B": {
+                                        "name": "方案 B：早回札幌悠閒逛街",
+                                        "desc": "若遇強風纜車停駛或想多逛札幌市區，中午直接搭 JR 回札幌",
+                                        "events": [
+                                                  {
+                                                            "time": "09:00",
+                                                            "type": "spot",
+                                                            "title": "退房・洞爺湖畔散步拍照",
+                                                            "desc": "享受早晨寧靜的雪白湖景"
+                                                  },
+                                                  {
+                                                            "time": "11:00",
+                                                            "type": "bus",
+                                                            "title": "飯店接駁車：飯店 → JR 洞爺站",
+                                                            "desc": "直接搭接駁車前往 JR 洞爺站",
+                                                            "schedule": {
+                                                                      "badge": "飯店預約接駁",
+                                                                      "from": "WE Hotel Toya",
+                                                                      "dep": "11:00",
+                                                                      "to": "JR 洞爺站",
+                                                                      "arr": "11:25",
+                                                                      "duration": "約 25 分鐘",
+                                                                      "note": "抵達後可在車站候車室休息並買午餐便當"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "12:38",
+                                                            "type": "train",
+                                                            "title": "JR 特急北斗號：洞爺站 → 札幌站",
+                                                            "desc": "提早返回札幌市區",
+                                                            "schedule": {
+                                                                      "badge": "JR 特急北斗號",
+                                                                      "from": "JR 洞爺站",
+                                                                      "dep": "12:38",
+                                                                      "to": "JR 札幌站",
+                                                                      "arr": "14:30",
+                                                                      "duration": "1 小時 52 分",
+                                                                      "note": "全車指定席"
+                                                            }
+                                                  },
+                                                  {
+                                                            "time": "15:00",
+                                                            "type": "hotel",
+                                                            "title": "Check-in 札幌 Airbnb MJ STAYS Hotel",
+                                                            "desc": "放好行李後輕鬆步行前往大通／狸小路商圈"
+                                                  },
+                                                  {
+                                                            "time": "17:00",
+                                                            "type": "shop",
+                                                            "title": "狸小路商店街血拼",
+                                                            "desc": "逛 Uniqlo、3COINS、GU（注意服飾店多在 20:00–21:00 打烊）"
+                                                  },
+                                                  {
+                                                            "time": "19:00",
+                                                            "type": "food",
+                                                            "title": "成吉思汗烤肉",
+                                                            "desc": "品嚐北海道靈魂美食成吉思汗烤肉",
+                                                            "mapUrl": "https://maps.app.goo.gl/xmUdt2bdaJGEyHVW6"
+                                                  },
+                                                  {
+                                                            "time": "21:00",
+                                                            "type": "shop",
+                                                            "title": "唐吉軻德夜間補貨",
+                                                            "desc": "採買藥妝、雪地暖暖包與零食"
+                                                  }
+                                        ]
+                              }
+                    }
+          },
+          {
+                    "id": "day3",
+                    "date": "1/3",
+                    "weekday": "日",
+                    "emoji": "🦀",
+                    "title": "浪漫雪國・小樽一日遊",
+                    "location": "札幌 ⇄ 小樽運河・堺町通",
+                    "hotel": "札幌 Airbnb MJ STAYS Hotel",
+                    "tips": "小樽堺町通甜點店（六花亭、北菓樓、LeTAO、音樂盒堂）多在 17:00–18:00 打烊，建議下午先逛街買伴手禮，16:30 天黑後再去拍小樽運河點燈最美！",
+                    "events": [
+                              {
+                                        "time": "10:00",
+                                        "type": "train",
+                                        "title": "JR 函館本線：札幌站 → 小樽站",
+                                        "desc": "搭乘快速 Airport 號或區間快速前往小樽，靠右側座位可欣賞石狩灣雪白海岸線",
+                                        "schedule": {
+                                                  "badge": "JR 快速 Airport",
+                                                  "from": "JR 札幌站",
+                                                  "dep": "10:00",
+                                                  "to": "JR 小樽站",
+                                                  "arr": "10:35",
+                                                  "duration": "35 分鐘",
+                                                  "note": "可直接刷 Suica / ICOCA 進站，無需劃位"
+                                        }
+                              },
+                              {
+                                        "time": "11:00",
+                                        "type": "food",
+                                        "title": "三角市場・豪華螃蟹海鮮大餐",
+                                        "desc": "出小樽站左轉步行 1 分鐘即達，現挑帝王蟹、海膽鮭魚卵丼飯",
+                                        "mapUrl": "https://maps.app.goo.gl/9wREKKfewnhtLY7p7"
+                              },
+                              {
+                                        "time": "13:00",
+                                        "type": "spot",
+                                        "title": "小樽運河 ＆ 淺草橋經典拍照",
+                                        "desc": "冬季白雪覆蓋紅磚倉庫，從淺草橋拍過去是明信片經典角度"
+                              },
+                              {
+                                        "time": "14:00",
+                                        "type": "shop",
+                                        "title": "堺町通甜點與特色名店巡禮",
+                                        "desc": "沿路不走回頭路一路逛到童話十字路口（約 17:00–18:00 打烊請把握時間）",
+                                        "subLinks": [
+                                                  {
+                                                            "name": "六花亭 小樽運河店",
+                                                            "url": "https://maps.app.goo.gl/qPM9JQ7ZsCX78Ffx5"
+                                                  },
+                                                  {
+                                                            "name": "北菓樓 小樽本館",
+                                                            "url": "https://maps.app.goo.gl/szG3oq6V8UxVgGf6A"
+                                                  },
+                                                  {
+                                                            "name": "LeTAO 本店",
+                                                            "url": "https://maps.app.goo.gl/1fTvXqWgMLUBt19s9"
+                                                  },
+                                                  {
+                                                            "name": "Otaru Cafe x Hello Kitty",
+                                                            "url": "https://maps.app.goo.gl/ukorWGzZaT91Ns5h7"
+                                                  },
+                                                  {
+                                                            "name": "小樽音樂盒堂 本館",
+                                                            "url": "https://maps.app.goo.gl/L2j4sakMeVACVwGB7"
+                                                  },
+                                                  {
+                                                            "name": "小樽蒸氣鐘",
+                                                            "url": "https://maps.app.goo.gl/BjoESmNrhqEJPxAW6"
+                                                  }
+                                        ]
+                              },
+                              {
+                                        "time": "18:00",
+                                        "type": "spot",
+                                        "title": "小樽運河點燈夜景 ＆ 出拔小路屋台村",
+                                        "desc": "傍晚煤氣燈點亮映照在雪白運河上超浪漫，順道逛復古屋台村"
+                              },
+                              {
+                                        "time": "19:00",
+                                        "type": "train",
+                                        "title": "JR 函館本線：小樽站 → 札幌站",
+                                        "desc": "結束浪漫小樽行程返回札幌",
+                                        "schedule": {
+                                                  "badge": "JR 快速 Airport",
+                                                  "from": "JR 小樽站",
+                                                  "dep": "19:00",
+                                                  "to": "JR 札幌站",
+                                                  "arr": "19:35",
+                                                  "duration": "35 分鐘",
+                                                  "note": "班次約每 15–20 分鐘一班，刷交通卡即可"
+                                        }
+                              },
+                              {
+                                        "time": "21:00",
+                                        "type": "food",
+                                        "title": "札幌人氣串燒居酒屋宵夜",
+                                        "desc": "大口吃炭火串燒配北海道限定 Sapporo Classic 生啤酒",
+                                        "mapUrl": "https://maps.app.goo.gl/9GbWMRbgER8U5M5c6"
+                              }
+                    ]
+          },
+          {
+                    "id": "day4",
+                    "date": "1/4",
+                    "weekday": "一",
+                    "emoji": "☃️",
+                    "title": "美瑛富良野雪國一日遊",
+                    "location": "札幌 ⇄ 美瑛・富良野",
+                    "hotel": "札幌 Airbnb MJ STAYS Hotel",
+                    "tips": "富良野與美瑛氣溫比札幌更低（常達 -10°C 以下），務必戴好遮耳毛帽、防風手套並貼好暖暖包；冬季巴士回程易受雪況影響微幅延誤，已準備兩家湯咖哩備案。",
+                    "events": [
+                              {
+                                        "time": "07:00",
+                                        "type": "bus",
+                                        "title": "KKday 富良野美瑛雪景一日遊集合",
+                                        "desc": "專車輕鬆暢遊美瑛聖誕樹、白鬚瀑布、富良野精靈露台等夢幻雪景（請依憑證準時抵達集合點）",
+                                        "externalUrl": "https://www.kkday.com/zh-tw/product/155327",
+                                        "externalLabel": "開啟 KKday 行程頁面",
+                                        "schedule": {
+                                                  "badge": "KKday 專屬旅遊巴士",
+                                                  "from": "札幌市區指定集合點",
+                                                  "dep": "07:00",
+                                                  "to": "富良野・美瑛景點巡禮",
+                                                  "arr": "18:30",
+                                                  "duration": "約 11.5 小時",
+                                                  "note": "請提前 10–15 分鐘抵達集合點，出示手機憑證報到"
+                                        }
+                              },
+                              {
+                                        "time": "18:30",
+                                        "type": "food",
+                                        "title": "北海道靈魂湯咖哩晚餐（雙重備案）",
+                                        "desc": "奧芝商店若遇湯底提前售完，可無縫轉戰人氣名店 Garaku / Suage 湯咖哩",
+                                        "subLinks": [
+                                                  {
+                                                            "name": "奧芝商店湯咖哩（可先抽牌）",
+                                                            "url": "https://maps.app.goo.gl/F1qUMBR18atfRsbL9"
+                                                  },
+                                                  {
+                                                            "name": "備案：GARAKU / Suage 湯咖哩",
+                                                            "url": "https://maps.app.goo.gl/rXsdgae5S4ad3dR56"
+                                                  }
+                                        ]
+                              }
+                    ]
+          },
+          {
+                    "id": "day5",
+                    "date": "1/5",
+                    "weekday": "二",
+                    "emoji": "⛩️",
+                    "title": "札幌經典巡禮 ＆ 根室花丸",
+                    "location": "北海道神宮・白色戀人・札幌市區",
+                    "hotel": "札幌 Airbnb MJ STAYS Hotel",
+                    "tips": "今日最重要任務：下午 16:00–16:30 逛街中途務必先去「根室花丸」抽號碼牌，再繼續逛狸小路或大通公園，時間快到再回去吃才不會撲空！",
+                    "events": [
+                              {
+                                        "time": "08:30",
+                                        "type": "spot",
+                                        "title": "北海道神宮參拜 ＆ 神宮茶屋",
+                                        "desc": "雪中鳥居與森林參道超美！神宮茶屋 09:00 開門可品嚐現烤福餅",
+                                        "mapUrl": "https://maps.app.goo.gl/Sf1193cymvNTA43f9"
+                              },
+                              {
+                                        "time": "10:00",
+                                        "type": "spot",
+                                        "title": "白色戀人公園",
+                                        "desc": "歐風童話城堡建築與雪景花園，可購買限定包裝白色戀人禮盒",
+                                        "mapUrl": "https://maps.app.goo.gl/mo7vj5crv8BrztQA6"
+                              },
+                              {
+                                        "time": "12:00",
+                                        "type": "train",
+                                        "title": "札幌地下鐵東西線：宮之澤 → 市區",
+                                        "desc": "搭乘地鐵返回大通／薄野站準備吃午餐",
+                                        "schedule": {
+                                                  "badge": "札幌市營地下鐵 東西線",
+                                                  "from": "宮之澤站",
+                                                  "dep": "12:00",
+                                                  "to": "大通站 / すすきの站",
+                                                  "arr": "12:25",
+                                                  "duration": "約 25 分鐘",
+                                                  "note": "班次每 5–7 分鐘一班，刷交通卡即可"
+                                        }
+                              },
+                              {
+                                        "time": "13:00",
+                                        "type": "food",
+                                        "title": "信玄拉麵（札幌味噌拉麵名店）",
+                                        "desc": "濃郁香甜的信州味噌湯頭搭配炒飯是絕配（午餐尖峰需預留排隊時間）",
+                                        "mapUrl": "https://maps.app.goo.gl/3PxHPs39vuVzg9Vq6"
+                              },
+                              {
+                                        "time": "14:30",
+                                        "type": "spot",
+                                        "title": "札幌時計台 ＋ 大通公園 ＋ 札幌電視塔 ＋ 狸小路",
+                                        "desc": "市區地標散步拍照、藥妝與服飾最後補貨（記得 16:00 先去抽根室花丸號碼牌！）"
+                              },
+                              {
+                                        "time": "19:00",
+                                        "type": "food",
+                                        "title": "根室花丸迴轉壽司",
+                                        "desc": "北海道必吃超人氣迴轉壽司（16:00 先抽好號碼牌，用手機隨時查看叫號進度）",
+                                        "mapUrl": "https://maps.app.goo.gl/ondLtLPDpLPYMAVPA"
+                              }
+                    ]
+          },
+          {
+                    "id": "day6",
+                    "date": "1/6",
+                    "weekday": "三",
+                    "emoji": "✈️",
+                    "title": "伴手禮最後衝刺 → 溫暖回家",
+                    "location": "札幌 → 新千歲機場 → 高雄",
+                    "hotel": "溫暖的家 🏠",
+                    "tips": "10:30 搭 JR 約 11:07 抵達新千歲機場，距離 14:10 起飛還有 3 小時！建議先去國際線報到託運行李，再去國內線航廈逛伴手禮免稅店。",
+                    "events": [
+                              {
+                                        "time": "09:00",
+                                        "type": "shop",
+                                        "title": "四季 Marche（JR 札幌站內伴手禮）",
+                                        "desc": "集結北海道各大名產，買完最晚 10:15 前往 JR 札幌站月台準備搭車",
+                                        "mapUrl": "https://maps.app.goo.gl/fkqp7bFToxXa3va1A"
+                              },
+                              {
+                                        "time": "10:30",
+                                        "type": "train",
+                                        "title": "JR 快速 Airport 號：札幌 → 新千歲機場",
+                                        "desc": "直達新千歲機場地下一樓",
+                                        "schedule": {
+                                                  "badge": "JR 快速 Airport",
+                                                  "from": "JR 札幌站",
+                                                  "dep": "10:30",
+                                                  "to": "新千歲機場站",
+                                                  "arr": "11:07",
+                                                  "duration": "37 分鐘",
+                                                  "note": "建議加購指定席（u-Seat）放大型行李箱最輕鬆"
+                                        }
+                              },
+                              {
+                                        "time": "11:15",
+                                        "type": "shop",
+                                        "title": "新千歲機場報到 ＆ 國內線航廈最後採購",
+                                        "desc": "託運後可逛 ROYCE'、薯條三兄弟、SNOW CHEESE 與拉麵道場午餐"
+                              },
+                              {
+                                        "time": "14:10",
+                                        "type": "flight",
+                                        "title": "搭機起飛返台 ✈️",
+                                        "desc": "滿載北海道美好回憶與戰利品回家囉～"
+                              },
+                              {
+                                        "time": "18:00",
+                                        "type": "flight",
+                                        "title": "平安抵達高雄小港機場",
+                                        "desc": "順利完成 6 天 5 夜北海道跨年雪國之旅！"
+                              }
+                    ]
+          }
+];
+
+        const defaultPackingSections = [
+          {
+                    "id": "docs",
+                    "title": "重要證件 ＆ 訂位憑證",
+                    "icon": "🛂",
+                    "items": [
+                              {
+                                        "id": "p_passport",
+                                        "text": "護照（效期需 6 個月以上）"
+                              },
+                              {
+                                        "id": "p_idcard",
+                                        "text": "身分證"
+                              },
+                              {
+                                        "id": "p_vjw",
+                                        "text": "Visit Japan Web 入境 QR Code 截圖"
+                              },
+                              {
+                                        "id": "p_cash",
+                                        "text": "日幣現金"
+                              },
+                              {
+                                        "id": "p_card",
+                                        "text": "海外高回饋信用卡"
+                              },
+                              {
+                                        "id": "p_esim",
+                                        "text": "eSIM (建議國內確認開通)"
+                              },
+                              {
+                                        "id": "p_flight_voucher",
+                                        "text": "機票訂位憑證"
+                              },
+                              {
+                                        "id": "p_toya_voucher",
+                                        "text": "洞爺湖飯店訂位憑證（含接駁車預約確認）"
+                              },
+                              {
+                                        "id": "p_sapporo_voucher",
+                                        "text": "札幌 airbnb 訂位憑證"
+                              },
+                              {
+                                        "id": "p_kkday_voucher",
+                                        "text": "KKday 富良野一日遊訂位憑證"
+                              }
+                    ]
+          },
+          {
+                    "id": "clothes",
+                    "title": "雪國保暖衣物 ＆ 鞋帽",
+                    "icon": "🧥",
+                    "items": [
+                              {
+                                        "id": "p_coat",
+                                        "text": "外套（防風防水厚羽絨外套）"
+                              },
+                              {
+                                        "id": "p_heattech",
+                                        "text": "發熱衣/褲"
+                              },
+                              {
+                                        "id": "p_pajamas",
+                                        "text": "睡衣"
+                              },
+                              {
+                                        "id": "p_boots",
+                                        "text": "防滑防水雪靴（若有金屬雪爪必須放託運）"
+                              },
+                              {
+                                        "id": "p_hat",
+                                        "text": "遮耳毛帽（有珠山與小樽風大必備）"
+                              },
+                              {
+                                        "id": "p_gloves",
+                                        "text": "防水防風觸控手套"
+                              },
+                              {
+                                        "id": "p_scarf",
+                                        "text": "圍巾 / 脖圍"
+                              },
+                              {
+                                        "id": "p_socks",
+                                        "text": "襪子"
+                              },
+                              {
+                                        "id": "custom_1796713632646",
+                                        "text": "貼身衣物(建議準備免洗)"
+                              }
+                    ]
+          },
+          {
+                    "id": "toiletries",
+                    "title": "洗卸保養 ＆ 個人護理",
+                    "icon": "🧴",
+                    "items": [
+                              {
+                                        "id": "p_cleanser",
+                                        "text": "洗面乳"
+                              },
+                              {
+                                        "id": "p_makeup_remover",
+                                        "text": "卸妝用品（液態超過 100ml 需放託運）"
+                              },
+                              {
+                                        "id": "p_skincare",
+                                        "text": "保養品"
+                              },
+                              {
+                                        "id": "p_cosmetics",
+                                        "text": "化妝品"
+                              },
+                              {
+                                        "id": "p_sunscreen",
+                                        "text": "防曬乳（雪地紫外線反射強）"
+                              },
+                              {
+                                        "id": "p_contacts",
+                                        "text": "隱眼（隱形眼鏡 ＋ 藥水/眼藥水）"
+                              },
+                              {
+                                        "id": "p_toothbrush",
+                                        "text": "牙刷 ＆ 牙膏"
+                              },
+                              {
+                                        "id": "custom_1796713650879",
+                                        "text": "護唇膏. 護手霜"
+                              }
+                    ]
+          },
+          {
+                    "id": "gadgets",
+                    "title": "3C ＆ 雪地生活小物",
+                    "icon": "🔋",
+                    "items": [
+                              {
+                                        "id": "p_powerbank",
+                                        "text": "行動電源（低溫掉電快，務必放隨身手提行李）"
+                              },
+                              {
+                                        "id": "p_charger",
+                                        "text": "手機充電線 ＆ 插頭"
+                              },
+                              {
+                                        "id": "p_scale",
+                                        "text": "行李秤（Amber 帶）"
+                              },
+                              {
+                                        "id": "p_heatpacks",
+                                        "text": "暖暖包（建議放託運）"
+                              },
+                              {
+                                        "id": "p_sunglasses",
+                                        "text": "墨鏡（晴天雪地防雪盲）"
+                              },
+                              {
+                                        "id": "p_umbrella",
+                                        "text": "防風摺疊傘"
+                              },
+                              {
+                                        "id": "p_medicine",
+                                        "text": "個人常備藥（感冒藥、止痛藥、腸胃藥、暈車藥、OK繃）"
+                              },
+                              {
+                                        "id": "p_bag",
+                                        "text": "摺疊購物袋 / 衣物壓縮袋"
+                              }
+                    ]
+          }
+];
+
+        const defaultSouvenirSections = [
+          {
+                    "id": "otaru_sweets",
+                    "title": "🦀 1/3 小樽堺町通必買名店",
+                    "icon": "🍰",
+                    "items": [
+                              {
+                                        "id": "s_letao_cake",
+                                        "text": "LeTAO 雙層起司蛋糕（原味 / 巧克力，可加購保冷袋）"
+                              },
+                              {
+                                        "id": "s_letao_cookie",
+                                        "text": "LeTAO 紅茶巧克力夾心餅乾"
+                              },
+                              {
+                                        "id": "s_kitakaro_okaki",
+                                        "text": "北菓樓 北海道開拓米菓（帆立貝、甜蝦、昆布口味）"
+                              },
+                              {
+                                        "id": "s_kitakaro_baum",
+                                        "text": "北菓樓 妖精之森年輪蛋糕 ＆ 夢不思議泡芙(現場吃)"
+                              },
+                              {
+                                        "id": "s_rokkatei_butter",
+                                        "text": "六花亭 蘭姆葡萄奶油夾心餅乾（效期約 9 天）"
+                              },
+                              {
+                                        "id": "s_rokkatei_berry",
+                                        "text": "六花亭 草莓白巧克力 / 黑巧克力 ＆ 六花亭酒糖"
+                              }
+                    ]
+          },
+          {
+                    "id": "sapporo_city",
+                    "title": "⛩️ 1/2 & 1/5 札幌市區・白色戀人公園",
+                    "icon": "🍫",
+                    "items": [
+                              {
+                                        "id": "s_shiroi",
+                                        "text": "白色戀人 白巧克力夾心餅乾（公園限定鐵盒版）"
+                              },
+                              {
+                                        "id": "s_mifuyu",
+                                        "text": "石屋製菓 美冬（Mifuyu）巧克力千層酥"
+                              },
+                              {
+                                        "id": "s_horse_oil",
+                                        "text": "日高純馬油 / 薰衣草馬油（唐吉軻德乾燥保濕神物）"
+                              },
+                              {
+                                        "id": "s_thunder",
+                                        "text": "北海道限定 白雷神 / 哈密瓜雷神巧克力"
+                              },
+                              {
+                                        "id": "s_milk_cookie",
+                                        "text": "札幌農學校 北海道牛奶餅乾"
+                              }
+                    ]
+          },
+          {
+                    "id": "airport_final",
+                    "title": "✈️ 1/6 四季 Marche ＆ 新千歲機場免稅店",
+                    "icon": "🛍️",
+                    "items": [
+                              {
+                                        "id": "s_royce_nama",
+                                        "text": "ROYCE' 生巧克力（原味 / 香檳 / 抹茶，需放隨身手提過安檢）"
+                              },
+                              {
+                                        "id": "s_royce_chips",
+                                        "text": "ROYCE' 洋芋片巧克力"
+                              },
+                              {
+                                        "id": "s_jagapokkuru",
+                                        "text": "Calbee 薯條三兄弟"
+                              },
+                              {
+                                        "id": "s_snow_cheese",
+                                        "text": "SNOW CHEESE 生起司巧克力脆餅"
+                              },
+                              {
+                                        "id": "s_ryugetsu",
+                                        "text": "柳月 三方六白樺樹紋年輪蛋糕"
+                              },
+                              {
+                                        "id": "s_hori",
+                                        "text": "HORI 夕張哈密瓜果凍"
+                              },
+                              {
+                                        "id": "s_ramen",
+                                        "text": "一幻拉麵 / 信玄拉麵 盒裝調理包"
+                              }
+                    ]
+          }
+];
+
+        // ==========================================
+        // 2. 狀態管理（支援自動儲存至 localStorage）
+        // ==========================================
+        const STORAGE_KEYS = {
+            ITINERARY: 'hokkaido_itinerary_v3',
+            PACKING: 'hokkaido_packing_v3',
+            SOUVENIRS: 'hokkaido_souvenirs_v3',
+            CHECKED: 'hokkaido_checked_v3'
+        };
+
+        let itineraryData = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITINERARY)) || JSON.parse(JSON.stringify(defaultItineraryData));
+        let packingSections = JSON.parse(localStorage.getItem(STORAGE_KEYS.PACKING)) || JSON.parse(JSON.stringify(defaultPackingSections));
+        let souvenirSections = JSON.parse(localStorage.getItem(STORAGE_KEYS.SOUVENIRS)) || JSON.parse(JSON.stringify(defaultSouvenirSections));
+        let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKED)) || {};
+
+        let currentMainSection = 'itinerary'; // 'itinerary' | 'packing' | 'souvenirs'
+        let currentDayIndex = 0;
+        let currentDay2Plan = 'A';
+        let isEditMode = false;
+        let resetConfirmTimer = null;
+        let isResetArmed = false;
+
+        // 編輯彈窗狀態
+        let modalContext = null;
+
+        function saveAllData() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ITINERARY, JSON.stringify(itineraryData));
+                localStorage.setItem(STORAGE_KEYS.PACKING, JSON.stringify(packingSections));
+                localStorage.setItem(STORAGE_KEYS.SOUVENIRS, JSON.stringify(souvenirSections));
+                localStorage.setItem(STORAGE_KEYS.CHECKED, JSON.stringify(checkedState));
+            } catch (e) {
+                console.warn('儲存至瀏覽器失敗:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // ==========================================
+        // 3. 編輯模式開關與還原預設功能
+        // ==========================================
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('toggle-edit-btn');
+            const banner = document.getElementById('edit-banner');
+            const nav = document.getElementById('main-nav');
+
+            if (isEditMode) {
+                btn.className = 'flex-shrink-0 py-2.5 px-3 rounded-2xl bg-amber-500 text-white border border-amber-600 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i><span>完成</span>';
+                banner.classList.remove('hidden');
+                nav.style.top = banner.offsetHeight + 'px';
+                showToast('已開啟編輯模式，可直接點擊文字修改！');
+            } else {
+                btn.className = 'flex-shrink-0 py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer';
+                btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-600"></i><span>編輯</span>';
+                banner.classList.add('hidden');
+                nav.style.top = '0px';
+                saveAllData();
+                showToast('所有修改已自動儲存！');
+            }
+            renderCurrentView();
+        }
+
+        function resetAllToDefault() {
+            const btn = document.getElementById('btn-reset-default');
+            if (!isResetArmed) {
+                isResetArmed = true;
+                btn.textContent = '再點一次確認還原';
+                btn.classList.add('bg-red-600');
+                resetConfirmTimer = setTimeout(() => {
+                    isResetArmed = false;
+                    btn.textContent = '還原預設';
+                    btn.classList.remove('bg-red-600');
+                }, 3500);
+                return;
+            }
+
+            clearTimeout(resetConfirmTimer);
+            isResetArmed = false;
+            btn.textContent = '還原預設';
+            btn.classList.remove('bg-red-600');
+
+            itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+            packingSections = JSON.parse(JSON.stringify(defaultPackingSections));
+            souvenirSections = JSON.parse(JSON.stringify(defaultSouvenirSections));
+            saveAllData();
+            renderCurrentView();
+            showToast('已還原為原始預設行程與清單！');
+        }
+
+        // ==========================================
+        // 4. 分頁切換與畫面渲染
+        // ==========================================
+        function switchMainSection(section) {
+            currentMainSection = section;
+
+            const tabMap = {
+                itinerary: document.getElementById('tab-main-itinerary'),
+                packing: document.getElementById('tab-main-packing'),
+                souvenirs: document.getElementById('tab-main-souvenirs')
+            };
+
+            Object.keys(tabMap).forEach(key => {
+                const el = tabMap[key];
+                if (!el) return;
+                if (key === section) {
+                    el.className = 'py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer bg-sky-600 text-white shadow-xs';
+                } else {
+                    el.className = 'py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-sky-900 hover:bg-white/60';
+                }
+            });
+
+            const dayTabsWrapper = document.getElementById('day-tabs-wrapper');
+            if (section === 'itinerary') {
+                dayTabsWrapper.classList.remove('hidden');
+                document.body.classList.remove('cute-travel-bg');
+            } else {
+                dayTabsWrapper.classList.add('hidden');
+                document.body.classList.add('cute-travel-bg');
+            }
+
+            renderCurrentView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCurrentView() {
+            if (currentMainSection === 'itinerary') {
+                renderDayTabs();
+                renderDayContent();
+            } else if (currentMainSection === 'packing') {
+                renderChecklistPage('packing');
+            } else if (currentMainSection === 'souvenirs') {
+                renderChecklistPage('souvenirs');
+            }
+        }
+
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs');
+            if (!container) return;
+
+            container.innerHTML = itineraryData.map((day, idx) => {
+                const isActive = idx === currentDayIndex;
+                return `
+                    <button type="button" onclick="selectDay(${idx})"
+                        class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            isActive
+                                ? 'bg-sky-900 text-white shadow-xs scale-[1.02]'
+                                : 'bg-sky-50/90 hover:bg-sky-100 text-sky-900 border border-sky-200/70'
+                        }">
+                        <span>${day.emoji}</span>
+                        <span>${day.date} (${day.weekday})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDay(idx) {
+            currentDayIndex = idx;
+            renderDayTabs();
+            renderDayContent();
+        }
+
+        function switchDay2Plan(planKey) {
+            currentDay2Plan = planKey;
+            renderDayContent();
+        }
+
+        function getTypeBadge(type) {
+            const map = {
+                flight: { icon: 'fa-plane', bg: 'bg-indigo-100 text-indigo-700', label: '航班' },
+                train:  { icon: 'fa-train', bg: 'bg-sky-100 text-sky-700', label: 'JR / 地鐵' },
+                bus:    { icon: 'fa-bus', bg: 'bg-teal-100 text-teal-700', label: '巴士 / 接駁' },
+                food:   { icon: 'fa-utensils', bg: 'bg-orange-100 text-orange-700', label: '美食' },
+                shop:   { icon: 'fa-bag-shopping', bg: 'bg-pink-100 text-pink-700', label: '購物' },
+                hotel:  { icon: 'fa-bed', bg: 'bg-purple-100 text-purple-700', label: '住宿' },
+                spot:   { icon: 'fa-camera-retro', bg: 'bg-cyan-100 text-cyan-700', label: '景點' }
+            };
+            return map[type] || map.spot;
+        }
+
+        function renderDayContent() {
+            const main = document.getElementById('main-content');
+            const day = itineraryData[currentDayIndex];
+            if (!day) return;
+
+            const activeEvents = day.hasPlans ? day.plans[currentDay2Plan].events : day.events;
+            const planKey = day.hasPlans ? currentDay2Plan : null;
+
+            let html = `<div class="space-y-4 animate-fade-in">`;
+
+            // 當天總覽資訊卡
+            html += `
+                <div class="snow-glass rounded-3xl p-5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-100/80 px-2.5 py-1 rounded-full mb-2">
+                                <span>${day.emoji} ${day.date} (${day.weekday})</span>
+                                <span>·</span>
+                                <span>${day.location}</span>
+                            </div>
+                            ${isEditMode
+                                ? `<input type="text" value="${escapeHtml(day.title)}" onchange="updateDayField(${currentDayIndex}, 'title', this.value)" class="inline-edit-input text-lg font-black text-sky-950">`
+                                : `<h2 class="text-xl font-black text-sky-950">${escapeHtml(day.title)}</h2>`
+                            }
+                        </div>
+                    </div>
+
+                    <!-- 當晚住宿資訊 -->
+                    <div class="mt-3 pt-3 border-t border-sky-100 flex items-center gap-2 text-xs text-slate-600">
+                        <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-hotel"></i>
+                        </span>
+                        <span class="font-bold text-slate-700 flex-shrink-0">住宿：</span>
+                        ${isEditMode
+                            ? `<input type="text" value="${escapeHtml(day.hotel)}" onchange="updateDayField(${currentDayIndex}, 'hotel', this.value)" class="inline-edit-input text-xs font-medium">`
+                            : `<span class="font-medium text-slate-700">${escapeHtml(day.hotel)}</span>`
+                        }
+                    </div>
+
+                    <!-- 貼心小提醒 -->
+                    <div class="mt-3 bg-sky-50/90 border border-sky-200/70 rounded-2xl p-3 text-xs text-sky-900 leading-relaxed flex items-start gap-2">
+                        <i class="fa-solid fa-circle-info text-sky-600 mt-0.5 flex-shrink-0"></i>
+                        <div class="flex-1">
+                            ${isEditMode
+                                ? `<textarea rows="2" onchange="updateDayField(${currentDayIndex}, 'tips', this.value)" class="inline-edit-input text-xs">${escapeHtml(day.tips)}</textarea>`
+                                : `<span>${escapeHtml(day.tips)}</span>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 1/2 雙方案切換器
+            if (day.hasPlans) {
+                html += `
+                    <div class="snow-glass rounded-2xl p-2 grid grid-cols-2 gap-2">
+                        <button type="button" onclick="switchDay2Plan('A')"
+                            class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center gap-0.5 ${
+                                currentDay2Plan === 'A'
+                                    ? 'bg-sky-600 text-white shadow-sm'
+                                    : 'bg-white/70 text-sky-900 hover:bg-sky-50'
+                            }">
+                            <span>🚡 方案 A：有珠山纜車</span>
+                            <span class="text-[10px] opacity-85 font-normal">12:50 巴士上山・16:53 回札幌</span>
+                        </button>
+                        <button type="button" onclick="switchDay2Plan('B')"
+                            class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex flex-col items-center gap-0.5 ${
+                                currentDay2Plan === 'B'
+                                    ? 'bg-sky-600 text-white shadow-sm'
+                                    : 'bg-white/70 text-sky-900 hover:bg-sky-50'
+                            }">
+                            <span>🛍️ 方案 B：早回札幌逛街</span>
+                            <span class="text-[10px] opacity-85 font-normal">12:38 搭 JR・下午狸小路血拼</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            // 時間軸行程卡片列表
+            html += `<div class="relative pl-4 border-l-2 border-sky-300/80 space-y-3.5 ml-2">`;
+
+            activeEvents.forEach((ev, evIdx) => {
+                const badge = getTypeBadge(ev.type);
+                html += `
+                    <div class="relative snow-glass rounded-2xl p-4 transition-all">
+                        <!-- 時間軸圓點 -->
+                        <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-sky-600 border-2 border-white shadow-xs"></span>
+
+                        <!-- 時間與類型標籤列 -->
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                ${isEditMode
+                                    ? `<input type="text" value="${escapeHtml(ev.time)}" onchange="updateEventField(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx}, 'time', this.value)" class="inline-edit-input w-20 text-xs font-black text-sky-800">`
+                                    : `<span class="text-sm font-black text-sky-800 tracking-tight">${escapeHtml(ev.time)}</span>`
+                                }
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${badge.bg}">
+                                    <i class="fa-solid ${badge.icon}"></i>
+                                    <span>${badge.label}</span>
+                                </span>
+                            </div>
+
+                            ${isEditMode ? `
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="moveEvent(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center cursor-pointer" title="上移">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </button>
+                                    <button type="button" onclick="moveEvent(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center cursor-pointer" title="下移">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </button>
+                                    <button type="button" onclick="openEventModal(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx})" class="px-2 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-bold flex items-center justify-center cursor-pointer">
+                                        進階
+                                    </button>
+                                    <button type="button" onclick="deleteEvent(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx})" class="w-7 h-7 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 text-xs flex items-center justify-center cursor-pointer" title="刪除">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- 行程標題 -->
+                        ${isEditMode
+                            ? `<input type="text" value="${escapeHtml(ev.title)}" onchange="updateEventField(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx}, 'title', this.value)" class="inline-edit-input text-base font-bold text-slate-900 mb-1.5">`
+                            : `<h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(ev.title)}</h3>`
+                        }
+
+                        <!-- 行程說明 -->
+                        ${isEditMode
+                            ? `<textarea rows="2" onchange="updateEventField(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, ${evIdx}, 'desc', this.value)" class="inline-edit-input text-xs text-slate-600 mt-1">${escapeHtml(ev.desc || '')}</textarea>`
+                            : (ev.desc ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(ev.desc)}</p>` : '')
+                        }
+
+                        <!-- 交通時刻表資訊卡（JR / 巴士 / 接駁車 / 地鐵） -->
+                        ${ev.schedule ? `
+                            <div class="mt-3 bg-gradient-to-r from-sky-50 to-cyan-50/70 border border-sky-200 rounded-xl p-3">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-sky-800 mb-2">
+                                    <span class="bg-sky-600 text-white px-2 py-0.5 rounded-md">${escapeHtml(ev.schedule.badge)}</span>
+                                    <span>車程 ${escapeHtml(ev.schedule.duration)}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <div class="flex-1">
+                                        <div class="text-base font-black text-slate-900">${escapeHtml(ev.schedule.dep)}</div>
+                                        <div class="text-slate-600 font-medium truncate">${escapeHtml(ev.schedule.from)}</div>
+                                    </div>
+                                    <div class="flex flex-col items-center px-2 text-sky-500">
+                                        <i class="fa-solid fa-arrow-right-long text-base"></i>
+                                    </div>
+                                    <div class="flex-1 text-right">
+                                        <div class="text-base font-black text-slate-900">${escapeHtml(ev.schedule.arr)}</div>
+                                        <div class="text-slate-600 font-medium truncate">${escapeHtml(ev.schedule.to)}</div>
+                                    </div>
+                                </div>
+                                ${ev.schedule.note ? `
+                                    <div class="mt-2 pt-2 border-t border-sky-200/70 text-[11px] text-sky-900 flex items-start gap-1.5">
+                                        <i class="fa-solid fa-ticket text-sky-600 mt-0.5"></i>
+                                        <span>${escapeHtml(ev.schedule.note)}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+
+                        <!-- 單一 Google Maps 按鈕 -->
+                        ${ev.mapUrl ? `
+                            <div class="mt-3">
+                                <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-2xs transition-colors">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>開啟 Google Maps 導航</span>
+                                </a>
+                            </div>
+                        ` : ''}
+
+                        <!-- 外部網頁連結按鈕（如 KKday） -->
+                        ${ev.externalUrl ? `
+                            <div class="mt-3">
+                                <a href="${ev.externalUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-2xs transition-colors">
+                                    <i class="fa-solid fa-up-right-from-square"></i>
+                                    <span>${escapeHtml(ev.externalLabel || '開啟連結')}</span>
+                                </a>
+                            </div>
+                        ` : ''}
+
+                        <!-- 多店家子連結群組（小樽名店 / 湯咖哩備案） -->
+                        ${ev.subLinks && ev.subLinks.length ? `
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                ${ev.subLinks.map(link => `
+                                    <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold shadow-2xs transition-colors">
+                                        <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                        <span>${escapeHtml(link.name)}</span>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            // 編輯模式下顯示「新增這天行程」按鈕
+            if (isEditMode) {
+                html += `
+                    <button type="button" onclick="openEventModal(${currentDayIndex}, ${planKey ? `'${planKey}'` : 'null'}, -1)"
+                        class="w-full py-3 rounded-2xl border-2 border-dashed border-sky-400 bg-white/80 hover:bg-sky-50 text-sky-700 text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>新增這天的行程項目</span>
+                    </button>
+                `;
+            }
+
+            html += `</div>`;
+            main.innerHTML = html;
+        }
+
+        // ==========================================
+        // 5. 行李清單 ＆ 必買伴手禮渲染（含自動記憶打勾）
+        // ==========================================
+        function renderChecklistPage(type) {
+            const main = document.getElementById('main-content');
+            const isPacking = type === 'packing';
+            const sections = isPacking ? packingSections : souvenirSections;
+
+            // 計算總勾選進度
+            let totalItems = 0;
+            let checkedItems = 0;
+            sections.forEach(sec => {
+                sec.items.forEach(item => {
+                    totalItems++;
+                    if (checkedState[item.id]) checkedItems++;
+                });
+            });
+            const percent = totalItems === 0 ? 0 : Math.round((checkedItems / totalItems) * 100);
+
+            let html = `<div class="space-y-4 animate-fade-in">`;
+
+            // 頂部可愛進度統計卡
+            html += `
+                <div class="snow-glass rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">${isPacking ? '🧳' : '🎁'}</span>
+                            <div>
+                                <h2 class="text-lg font-black text-sky-950">${isPacking ? '雪國行李打包清單' : '北海道必買伴手禮清單'}</h2>
+                                <p class="text-xs text-slate-500">點擊項目即可打勾，系統會自動記憶狀態</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xl font-black text-sky-600">${checkedItems}</span>
+                            <span class="text-xs font-bold text-slate-400">/ ${totalItems}</span>
+                        </div>
+                    </div>
+
+                    <!-- 進度條 -->
+                    <div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden mt-3">
+                        <div class="h-full bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+            `;
+
+            // 注意事項卡片（依據行李清單 / 伴手禮各自顯示專屬提醒）
+            if (isPacking) {
+                html += `
+                    <div class="bg-amber-50/95 border border-amber-200 rounded-3xl p-4 shadow-xs">
+                        <h3 class="text-sm font-black text-amber-900 flex items-center gap-1.5 mb-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                            <span>搭機 ＆ 行李安檢重要提醒</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs text-amber-950 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span><strong>託運行李限重 20kg：</strong>出發前先用行李秤確認重量，留空間裝北海道伴手禮。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span><strong>行動電源 / 鋰電池：</strong>必須放「隨身手提行李」，嚴禁託運！</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span><strong>液體、噴霧、凝膠類：</strong>單瓶超過 100ml 必須放「託運行李」（隨身需裝入 1 公升透明夾鏈袋）。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span><strong>雪靴若有金屬雪爪：</strong>必須放「託運行李」，不可隨身帶上飛機。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-600 font-bold">•</span>
+                                <span><strong>暖暖包攜帶規範：</strong>每人限量攜帶，建議放「託運行李」（日本安檢對大量暖暖包較嚴格，不可放手提過量）。</span>
+                            </li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="bg-sky-50/95 border border-sky-200 rounded-3xl p-4 shadow-xs">
+                        <h3 class="text-sm font-black text-sky-900 flex items-center gap-1.5 mb-2">
+                            <i class="fa-solid fa-snowflake text-sky-600"></i>
+                            <span>伴手禮採購 ＆ 登機小提醒</span>
+                        </h3>
+                        <ul class="space-y-1.5 text-xs text-sky-950 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-600 font-bold">•</span>
+                                <span><strong>生巧克力、雙層起司蛋糕、布丁果凍類：</strong>屬於半液態／凝膠類食品，<strong>建議在「新千歲機場過安檢後的免稅店」購買並加購保冷袋</strong>，直接手提上飛機最安全！</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-sky-600 font-bold">•</span>
+                                <span><strong>六花亭蘭姆葡萄夾心餅乾：</strong>保存期限較短（約 9–10 天），建議 1/5 或 1/6 再買。</span>
+                            </li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // 各分類可勾選清單卡片
+            sections.forEach((sec, secIdx) => {
+                html += `
+                    <div class="snow-glass rounded-3xl p-4">
+                        <h3 class="text-sm font-black text-sky-950 flex items-center gap-2 pb-2.5 mb-2.5 border-b border-sky-100">
+                            <span class="text-lg">${sec.icon}</span>
+                            <span>${escapeHtml(sec.title)}</span>
+                        </h3>
+
+                        <div class="space-y-2">
+                            ${sec.items.map((item, itemIdx) => {
+                                const isChecked = !!checkedState[item.id];
+                                return `
+                                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl transition-all ${
+                                        isChecked ? 'bg-sky-50/80' : 'bg-white/80 hover:bg-sky-50/50'
+                                    } border border-sky-100/80">
+                                        <div onclick="toggleCheckItem('${item.id}')" class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                                            <div class="w-5 h-5 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
+                                                isChecked
+                                                    ? 'bg-sky-600 text-white'
+                                                    : 'border-2 border-sky-300 bg-white'
+                                            }">
+                                                ${isChecked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                                            </div>
+                                            ${isEditMode
+                                                ? `<input type="text" value="${escapeHtml(item.text)}" onclick="event.stopPropagation()" onchange="updateChecklistItemText('${type}', ${secIdx}, ${itemIdx}, this.value)" class="inline-edit-input text-xs font-medium">`
+                                                : `<span class="text-xs sm:text-sm font-medium leading-snug ${
+                                                    isChecked ? 'line-through text-slate-400' : 'text-slate-800'
+                                                }">${escapeHtml(item.text)}</span>`
+                                            }
+                                        </div>
+
+                                        ${isEditMode ? `
+                                            <button type="button" onclick="deleteChecklistItem('${type}', ${secIdx}, ${itemIdx})"
+                                                class="w-7 h-7 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 text-xs flex items-center justify-center flex-shrink-0 cursor-pointer">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${isEditMode ? `
+                            <div class="mt-3 pt-2 border-t border-sky-100 flex items-center gap-2">
+                                <input id="new-item-${type}-${secIdx}" type="text" placeholder="輸入新增項目..."
+                                    onkeydown="if(event.key==='Enter') addChecklistItem('${type}', ${secIdx})"
+                                    class="flex-1 px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs focus:outline-none focus:border-sky-500">
+                                <button type="button" onclick="addChecklistItem('${type}', ${secIdx})"
+                                    class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                                    新增
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            main.innerHTML = html;
+        }
+
+        // ==========================================
+        // 6. 互動編輯與勾選操作函式
+        // ==========================================
+        function toggleCheckItem(itemId) {
+            if (isEditMode) return;
+            checkedState[itemId] = !checkedState[itemId];
+            saveAllData();
+            renderChecklistPage(currentMainSection);
+        }
+
+        function updateDayField(dayIdx, field, value) {
+            itineraryData[dayIdx][field] = value;
+            saveAllData();
+            showToast('已更新並儲存');
+        }
+
+        function getEventsArray(dayIdx, planKey) {
+            const day = itineraryData[dayIdx];
+            return (day.hasPlans && planKey) ? day.plans[planKey].events : day.events;
+        }
+
+        function updateEventField(dayIdx, planKey, evIdx, field, value) {
+            const arr = getEventsArray(dayIdx, planKey);
+            if (arr[evIdx]) {
+                arr[evIdx][field] = value;
+                saveAllData();
+                showToast('已更新並儲存');
+            }
+        }
+
+        function moveEvent(dayIdx, planKey, evIdx, direction) {
+            const arr = getEventsArray(dayIdx, planKey);
+            const targetIdx = evIdx + direction;
+            if (targetIdx < 0 || targetIdx >= arr.length) return;
+            const temp = arr[evIdx];
+            arr[evIdx] = arr[targetIdx];
+            arr[targetIdx] = temp;
+            saveAllData();
+            renderDayContent();
+        }
+
+        function deleteEvent(dayIdx, planKey, evIdx) {
+            const arr = getEventsArray(dayIdx, planKey);
+            arr.splice(evIdx, 1);
+            saveAllData();
+            renderDayContent();
+            showToast('已刪除該行程項目');
+        }
+
+        function openEventModal(dayIdx, planKey, evIdx) {
+            modalContext = { dayIdx, planKey, evIdx };
+            const modal = document.getElementById('event-modal');
+            const titleEl = document.getElementById('modal-title');
+            const timeInput = document.getElementById('modal-time');
+            const typeSelect = document.getElementById('modal-type');
+            const nameInput = document.getElementById('modal-event-title');
+            const descInput = document.getElementById('modal-desc');
+            const mapInput = document.getElementById('modal-map');
+
+            if (evIdx >= 0) {
+                const ev = getEventsArray(dayIdx, planKey)[evIdx];
+                titleEl.innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-600"></i><span>編輯行程細節</span>';
+                timeInput.value = ev.time || '';
+                typeSelect.value = ev.type || 'spot';
+                nameInput.value = ev.title || '';
+                descInput.value = ev.desc || '';
+                mapInput.value = ev.mapUrl || '';
+            } else {
+                titleEl.innerHTML = '<i class="fa-solid fa-calendar-plus text-sky-600"></i><span>新增行程項目</span>';
+                timeInput.value = '15:00';
+                typeSelect.value = 'spot';
+                nameInput.value = '';
+                descInput.value = '';
+                mapInput.value = '';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeEventModal() {
+            document.getElementById('event-modal').classList.add('hidden');
+            modalContext = null;
+        }
+
+        function saveEventModal() {
+            if (!modalContext) return;
+            const { dayIdx, planKey, evIdx } = modalContext;
+            const arr = getEventsArray(dayIdx, planKey);
+
+            const timeVal = document.getElementById('modal-time').value.trim() || '時間未定';
+            const typeVal = document.getElementById('modal-type').value;
+            const titleVal = document.getElementById('modal-event-title').value.trim();
+            const descVal = document.getElementById('modal-desc').value.trim();
+            const mapVal = document.getElementById('modal-map').value.trim();
+
+            if (!titleVal) {
+                showToast('請輸入行程標題！');
+                return;
+            }
+
+            if (evIdx >= 0) {
+                arr[evIdx].time = timeVal;
+                arr[evIdx].type = typeVal;
+                arr[evIdx].title = titleVal;
+                arr[evIdx].desc = descVal;
+                arr[evIdx].mapUrl = mapVal || undefined;
+            } else {
+                arr.push({
+                    time: timeVal,
+                    type: typeVal,
+                    title: titleVal,
+                    desc: descVal,
+                    mapUrl: mapVal || undefined
+                });
+            }
+
+            saveAllData();
+            closeEventModal();
+            renderDayContent();
+            showToast('行程已儲存！');
+        }
+
+        function updateChecklistItemText(type, secIdx, itemIdx, value) {
+            const list = type === 'packing' ? packingSections : souvenirSections;
+            if (list[secIdx] && list[secIdx].items[itemIdx]) {
+                list[secIdx].items[itemIdx].text = value;
+                saveAllData();
+                showToast('已更新項目文字');
+            }
+        }
+
+        function deleteChecklistItem(type, secIdx, itemIdx) {
+            const list = type === 'packing' ? packingSections : souvenirSections;
+            if (list[secIdx]) {
+                list[secIdx].items.splice(itemIdx, 1);
+                saveAllData();
+                renderChecklistPage(type);
+                showToast('已刪除項目');
+            }
+        }
+
+        function addChecklistItem(type, secIdx) {
+            const input = document.getElementById(`new-item-${type}-${secIdx}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const list = type === 'packing' ? packingSections : souvenirSections;
+            list[secIdx].items.push({
+                id: 'custom_' + Date.now(),
+                text
+            });
+            saveAllData();
+            renderChecklistPage(type);
+            showToast('已新增項目！');
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ==========================================
+        // 7. 匯出最新獨立 HTML 檔案
+        // ==========================================
+        function exportUpdatedHtmlFile() {
+            try {
+                // 先退出編輯狀態以取得乾淨畫面結構
+                if (isEditMode) {
+                    isEditMode = false;
+                    const btn = document.getElementById('toggle-edit-btn');
+                    const banner = document.getElementById('edit-banner');
+                    const nav = document.getElementById('main-nav');
+                    btn.className = 'flex-shrink-0 py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer';
+                    btn.innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-600"></i><span>編輯</span>';
+                    banner.classList.add('hidden');
+                    nav.style.top = '0px';
+                    renderCurrentView();
+                }
+
+                // 取得目前完整 HTML 原始碼並將最新資料寫入預設變數中
+                let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+                const serializedItinerary = JSON.stringify(itineraryData, null, 12);
+                const serializedPacking = JSON.stringify(packingSections, null, 12);
+                const serializedSouvenirs = JSON.stringify(souvenirSections, null, 12);
+
+                htmlSource = htmlSource.replace(
+                    /const defaultItineraryData = \[[\s\S]*?\n        \];/,
+                    `const defaultItineraryData = ${serializedItinerary};`
+                );
+                htmlSource = htmlSource.replace(
+                    /const defaultPackingSections = \[[\s\S]*?\n        \];/,
+                    `const defaultPackingSections = ${serializedPacking};`
+                );
+                htmlSource = htmlSource.replace(
+                    /const defaultSouvenirSections = \[[\s\S]*?\n        \];/,
+                    `const defaultSouvenirSections = ${serializedSouvenirs};`
+                );
+
+                // 觸發瀏覽器下載最新 .html 檔案
+                const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'hokkaido_itinerary_updated.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('已匯出包含你最新修改的 HTML 檔！');
+            } catch (err) {
+                console.error('匯出失敗:', err);
+                showToast('匯出時發生錯誤，請稍後再試');
+            }
+        }
+
+        // ==========================================
+        // 8. 輕柔飄雪背景特效
+        // ==========================================
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 36 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 1,
+                speedY: Math.random() * 0.8 + 0.35,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.55 + 0.25
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                });
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        }
+
+        // ==========================================
+        // 9. 初始化頁面與綁定按鈕事件
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const editBtn = document.getElementById('toggle-edit-btn');
+            const finishBtn = document.getElementById('btn-finish-edit');
+            const resetBtn = document.getElementById('btn-reset-default');
+            const exportBtn = document.getElementById('btn-export-html');
+
+            if (editBtn) editBtn.addEventListener('click', toggleEditMode);
+            if (finishBtn) finishBtn.addEventListener('click', toggleEditMode);
+            if (resetBtn) resetBtn.addEventListener('click', resetAllToDefault);
+            if (exportBtn) exportBtn.addEventListener('click', exportUpdatedHtmlFile);
+
+            switchMainSection('itinerary');
+            initSnowfall();
+        });
+    </script>
+
+</body></html>
